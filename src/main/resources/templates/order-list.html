@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Lịch sử đơn hàng</h2>
+
+<form method="get" action="/orders">
+    <select name="status">
+        <option value="ALL">Tất cả</option>
+        <option value="PROCESSING">Đang xử lý</option>
+        <option value="CANCELLED">Đã hủy</option>
+        <option value="DELIVERED">Đã giao</option>
+    </select>
+    <button>Lọc</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>
+            <a th:href="@{/orders(sortBy='createdAt', direction=${direction=='asc'?'desc':'asc'})}">
+                Ngày tạo
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/orders(sortBy='totalAmount', direction=${direction=='asc'?'desc':'asc'})}">
+                Tổng tiền
+            </a>
+        </th>
+        <th>Trạng thái</th>
+    </tr>
+
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.createdAt}"></td>
+        <td th:text="${o.totalAmount}"></td>
+        <td th:text="${o.status}"></td>
+    </tr>
+</table>
+
+<div>
+    <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+       th:href="@{/orders(page=${i})}"
+       th:text="${i}"></a>
+</div>
+
+</body>
+</html>

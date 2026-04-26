@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hủy đơn hàng</title>
+</head>
+<body>
+
+<h2>Hủy đơn hàng</h2>
+
+<form action="/orders/cancel" method="post">
+    Order ID:
+    <input type="number" name="orderId" required>
+    <button type="submit">Hủy</button>
+</form>
+
+<h3 th:if="${message}" th:text="${message}"></h3>
+
+</body>
+</html>

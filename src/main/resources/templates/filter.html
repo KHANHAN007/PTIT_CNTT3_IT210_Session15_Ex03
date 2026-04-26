@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lọc sản phẩm</title>
+</head>
+<body>
+
+<h2>Lọc sản phẩm</h2>
+
+<form id="filterForm">
+    Category:
+    <input type="text" id="category" value="Phone"><br><br>
+
+    Max Price:
+    <input type="number" id="maxPrice" value="10000000"><br><br>
+
+    <button type="submit">Tìm</button>
+</form>
+
+<h3>Kết quả:</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Tên</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Tồn kho</th>
+    </tr>
+    </thead>
+    <tbody id="result"></tbody>
+</table>
+
+<script>
+    document.getElementById("filterForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        let category = document.getElementById("category").value;
+        let maxPrice = document.getElementById("maxPrice").value;
+
+        fetch(`/products/filter?category=${category}&maxPrice=${maxPrice}`)
+            .then(res => res.json())
+            .then(data => {
+                let html = "";
+                data.forEach(p => {
+                    html += `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>${p.category}</td>
+                        <td>${p.price}</td>
+                        <td>${p.stockQuantity}</td>
+                    </tr>
+                `;
+                });
+                document.getElementById("result").innerHTML = html;
+            });
+    });
+</script>
+
+</body>
+</html>
